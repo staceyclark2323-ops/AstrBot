@@ -143,5 +143,5 @@ A FastAPI app (`astrbot/dashboard/api/app.py`, ASGI runtime in `asgi_runtime.py`
 - **No report files**: don't add summary/report markdown files (e.g. `xxx_SUMMARY.md`) as part of a change.
 - **Version bumps**: keep `[project].version` in `pyproject.toml` and `__version__` in `astrbot/__init__.py` in sync; `VERSION` in `astrbot/core/config/default.py` derives from `astrbot.__version__`.
 - **WebUI dialogs**: use `text-h3 pa-4 pb-0 pl-6` as the base class for dialog titles; use `variant="text"` or `variant="tonal"` for dialog buttons.
-- **Cross-platform**: target Python 3.10+ compatibility and Windows/macOS/Linux, x86/ARM64.
+- **Cross-platform**: `pyproject.toml` requires Python `>=3.12`; target Windows/macOS/Linux, x86/ARM64. (Note: ruff's `target-version` and the `pyright` block in `pyproject.toml` are still pinned to `py310`/`3.10` even though `pyrightconfig.json` and `requires-python` say 3.12 — an existing inconsistency in the repo's own config, not just this doc.)
 - **Releases**: cut a short-lived `release/*` branch per release via `uv run python scripts/prepare_release.py <version>` (updates version files, generates the changelog, runs checks); PR that branch into `master` with a `chore: bump version to <version>` title, then tag `master` after merge (see `AGENTS.md` for the full tag/branch cleanup steps).
